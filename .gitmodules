@@ -1,0 +1,6 @@
+[submodule "third_party/flux-core"]
+	path = third_party/flux-core
+	url = https://github.com/flux-framework/flux-core.git
+[submodule "third_party/flux-security"]
+	path = third_party/flux-security
+	url = https://github.com/flux-framework/flux-security.git
