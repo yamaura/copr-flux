@@ -1,6 +1,6 @@
 Name:           flux-core
 Version:        0.84.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Flux Resource Manager Framework
 License:        LGPL-3.0-or-later
 URL:            https://github.com/flux-framework/%{name}
@@ -111,21 +111,12 @@ find %{buildroot} -name '*.la' -delete
 
 %post
 %systemd_post flux.service
-%systemd_post flux-epilog@.service
-%systemd_post flux-housekeeping@.service
-%systemd_post flux-prolog@.service
 
 %preun
 %systemd_preun flux.service
-%systemd_preun flux-epilog@.service
-%systemd_preun flux-housekeeping@.service
-%systemd_preun flux-prolog@.service
 
 %postun
 %systemd_postun_with_restart flux.service
-%systemd_postun_with_restart flux-epilog@.service
-%systemd_postun_with_restart flux-housekeeping@.service
-%systemd_postun_with_restart flux-prolog@.service
 
 %files
 %defattr(-,root,root)
@@ -219,6 +210,15 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/flux/python%{python3_version}/*
 
 %changelog
+* Sat Apr 25 2026 Yuki Yamaura <ymruki@gmail.com> - 0.84.0-2
+- Drop %%systemd_* on template units (preset requires an instance name)
+- Adjust %%files for v0.84.0 layout: flux-python%%{python3_version}
+  moved under %%{_libexecdir}/flux/cmd, bash-completion under %%{_datadir},
+  rc1/rc3 replaced by modprobe
+- Limit %%check to src/common unit tests (broker tests hang in mock)
+- LC_ALL=C.UTF-8 (en_US locale absent in minimal el10 root)
+- aspell BuildRequires gated on %%{?rhel} < 10
+
 * Sat Apr 25 2026 Yuki Yamaura <ymruki@gmail.com> - 0.84.0-1
 - Update to v0.84.0
 - Align BuildRequires with upstream debian/control
