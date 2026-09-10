@@ -5,7 +5,7 @@ all: srpm
 
 srpm: $(TARGET).spec /usr/bin/spectool
 	spectool -g $<
-	rpmbuild -bs $< --define "_sourcedir $(PWD)" --define "_srcrpmdir $(outdir)"
+	rpmbuild -bs $< --define "_sourcedir $(CURDIR)" --define "_srcrpmdir $(outdir)"
 
 # mock -r epel-9-x86_64 *.src.rpm
 
