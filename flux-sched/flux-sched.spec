@@ -1,5 +1,5 @@
 Name:           flux-sched
-Version:        0.50.0
+Version:        0.55.0
 Release:        1%{?dist}
 Summary:        Fluxion graph-based scheduler for Flux
 License:        LGPL-3.0-or-later
@@ -14,8 +14,8 @@ Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 ExcludeArch: ppc64le
 
 # flux family
-BuildRequires:  flux-core >= 0.49.0
-Requires:       flux-core >= 0.49.0
+BuildRequires:  flux-core >= 0.78.0
+Requires:       flux-core >= 0.78.0
 
 # toolchain (mirrors upstream debian/control)
 %if 0%{?rhel} < 10
@@ -40,7 +40,7 @@ BuildRequires:  boost-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3-pyyaml
 BuildRequires:  python3-jsonschema
-BuildRequires:  pkgconfig(jansson) >= 2.10
+BuildRequires:  pkgconfig(jansson) >= 2.11
 BuildRequires:  libuuid-devel
 BuildRequires:  jq
 
@@ -59,7 +59,8 @@ matching and queue management services, respectively.
 %endif
 %cmake \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
-    -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir}
+    -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
+    -DENABLE_DOCS=Off
 %cmake_build
 
 %install
@@ -96,6 +97,12 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/flux/python%{python3_version}/fluxion
 
 %changelog
+* Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.55.0-1
+- Update to flux-sched v0.55.0
+- Bump flux-core requirement to 0.78.0 and jansson to 2.11 (upstream cmake)
+- Pass -DENABLE_DOCS=Off (docs default to "Try" and would install
+  unpackaged man5 pages if sphinx-build is present)
+
 * Sat Apr 25 2026 Yuki Yamaura <ymruki@gmail.com> - 0.50.0-1
 - Update to flux-sched v0.50.0
 - Align BuildRequires with upstream debian/control

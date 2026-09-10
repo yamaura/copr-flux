@@ -1,13 +1,11 @@
 Name:    flux-security
-Version: 0.14.0
-Release: 2%{?dist}
+Version: 0.15.0
+Release: 1%{?dist}
 
 Summary: Flux Resource Manager Framework
-License: LGPLv3
-Group: System Environment/Base
+License: LGPL-3.0-or-later
 URL:            https://github.com/flux-framework/%{name}
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
-BuildRoot: %{_tmppath}/%{name}-%{version}-root-%(%{__id_u} -n)
 %define debug_package %{nil}
 %define __spec_install_post /usr/lib/rpm/brp-compress || :
 
@@ -26,6 +24,7 @@ BuildRequires: pkgconfig(libsodium) >= 1.0.14
 BuildRequires: pkgconfig(jansson) >= 2.6
 BuildRequires: munge-devel
 BuildRequires: libuuid-devel
+BuildRequires: kernel-headers
 
 # for man pages
 BuildRequires: python3-sphinx
@@ -44,33 +43,21 @@ privileged IMP executable.
 %autosetup -n %{name}-%{version}
 
 %build
-
-CFLAGS="${KOJI_CFLAGS}"
-export CFLAGS
-
 %configure \
-       --enable-pam \
-       --disable-static || (cat config.log && exit 1)
+    --enable-pam \
+    --disable-static
+%make_build
 
 %install
-rm -rf $RPM_BUILD_ROOT
-mkdir -p $RPM_BUILD_ROOT
+%make_install
+find %{buildroot} -name '*.la' -delete
 
-make install DESTDIR=$RPM_BUILD_ROOT
-find ${RPM_BUILD_ROOT} -name *.la | while read f; do rm -f $f; done
+# upstream ships no conf.d content, but the IMP reads the directory
+install -d -m 0755 %{buildroot}%{_sysconfdir}/flux/imp/conf.d
 
-# Create packaged directories
-mkdir -p 755 ${RPM_BUILD_ROOT}/etc/flux/imp/conf.d
-
-%clean
-rm -rf $RPM_BUILD_ROOT
-
-%post -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
+%ldconfig_scriptlets
 
 %files
-%defattr(-,root,root)
 
 # IMP executable
 %attr(04755, root, root) %{_libexecdir}/flux/flux-imp
@@ -97,6 +84,14 @@ rm -rf $RPM_BUILD_ROOT
 %config %{_sysconfdir}/flux/security/conf.d/sign.toml
 
 %changelog
+* Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> 0.15.0-1
+- Update to flux-security v0.15.0
+- Add kernel-headers BuildRequires (configure now requires linux/bpf.h)
+- License updated to LGPL-3.0-or-later (SPDX)
+- Use %%make_build / %%make_install / %%ldconfig_scriptlets and %%{buildroot}
+- Drop obsolete BuildRoot, Group, %%clean, %%defattr and KOJI_CFLAGS
+- Fix `mkdir -p 755 ...`, which created a stray ./755 directory
+
 * Sat Jul 19 2025 Yuki Yamaura <ymruki@gmail.com> 0.14.0-2
 - --enable-pam is now default
 

@@ -1,6 +1,6 @@
-%global commit     a2b7feff7566658f0497eba1603457ce3653d490
+%global commit     bf96af511235b96553373986d75c7f291e808bda
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global snapdate 20260425
+%global snapdate 20260910
 
 Name:           flux-wrappers
 Version:        0.1
@@ -53,5 +53,9 @@ ln %{buildroot}%{_bindir}/slurm2flux %{buildroot}%{_bindir}/salloc
 %{_bindir}/salloc
 
 %changelog
+* Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.1-1.20260910gitbf96af5
+- Update to git snapshot bf96af5 (sbatch --parsable, %%t in --output/--error,
+  sinfo -v help text)
+
 * Sat Apr 25 2026 Yuki Yamaura <ymruki@gmail.com> - 0.1-1.20260425gita2b7fef
 - Initial copr packaging from git snapshot a2b7fef

@@ -1,6 +1,6 @@
 Name:           flux-core
-Version:        0.84.0
-Release:        2%{?dist}
+Version:        0.89.0
+Release:        1%{?dist}
 Summary:        Flux Resource Manager Framework
 License:        LGPL-3.0-or-later
 URL:            https://github.com/flux-framework/%{name}
@@ -181,7 +181,10 @@ find %{buildroot} -name '*.la' -delete
 
 # bash completions
 %{_datadir}/bash-completion/completions/flux
-%{_sysconfdir}/flux/system/cron.d/kvs-backup.cron
+
+# periodic dump/garbage-collection of the system instance KVS
+%{_sysconfdir}/cron.daily/50-flux-dump
+%{_sysconfdir}/cron.daily/51-flux-gc
 
 # lua binding/modules
 %{_libdir}/lua/%{lua_version}/flux.so
@@ -210,6 +213,11 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/flux/python%{python3_version}/*
 
 %changelog
+* Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.89.0-1
+- Update to v0.89.0
+- Replace %%{_sysconfdir}/flux/system/cron.d/kvs-backup.cron with
+  %%{_sysconfdir}/cron.daily/{50-flux-dump,51-flux-gc}
+
 * Sat Apr 25 2026 Yuki Yamaura <ymruki@gmail.com> - 0.84.0-2
 - Drop %%systemd_* on template units (preset requires an instance name)
 - Adjust %%files for v0.84.0 layout: flux-python%%{python3_version}
