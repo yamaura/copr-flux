@@ -1,5 +1,5 @@
 Name:           flux-core
-Version:        0.89.0
+Version:        0.92.0
 Release:        1%{?dist}
 Summary:        Flux Resource Manager Framework
 License:        LGPL-3.0-or-later
@@ -13,8 +13,8 @@ Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 %global __requires_exclude ^/bin/false$
 
 # flux family
-BuildRequires:  flux-security >= 0.14.0
-Requires:       flux-security >= 0.14.0
+BuildRequires:  flux-security >= 0.16.0
+Requires:       flux-security >= 0.16.0
 
 # toolchain
 BuildRequires:  gcc
@@ -36,7 +36,7 @@ BuildRequires:  pkgconfig(sqlite3) >= 3.6.0
 BuildRequires:  pkgconfig(libsystemd) >= 0.23
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  lua-devel >= 5.1
-BuildRequires:  lua-posix
+BuildRequires:  lua-posix >= 33.0
 BuildRequires:  lz4-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  ncurses-devel
@@ -64,7 +64,7 @@ BuildRequires:  file
 
 # runtime (autoreq handles shared libs)
 Requires:       lua >= 5.1
-Requires:       lua-posix >= 5.1
+Requires:       lua-posix >= 33.0
 Requires:       sqlite >= 3.6.0
 Requires:       libuuid
 Requires:       ncurses
@@ -149,6 +149,8 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/libflux-hostlist.so.1.0.0
 %{_libdir}/libflux-taskmap.so.1
 %{_libdir}/libflux-taskmap.so.1.0.0
+%{_libdir}/libflux-resourcecount.so.1
+%{_libdir}/libflux-resourcecount.so.1.0.0
 
 # pmi libs required in base pkg not devel
 %{_libdir}/flux/libpmi.so
@@ -166,6 +168,7 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/pkgconfig/flux-schedutil.pc
 %{_libdir}/pkgconfig/flux-hostlist.pc
 %{_libdir}/pkgconfig/flux-taskmap.pc
+%{_libdir}/pkgconfig/flux-resourcecount.pc
 %{_libdir}/*.so
 %{_includedir}/flux
 
@@ -213,6 +216,12 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/flux/python%{python3_version}/*
 
 %changelog
+* Wed Dec 23 2026 Yuki Yamaura <ymruki@gmail.com> - 0.92.0-1
+- Update to v0.92.0 (fixes GHSA-36pm-vq3f-62r5 and GHSA-2hvg-xqwp-7hmp)
+- Bump flux-security requirement to 0.16.0 and lua-posix to 33.0
+  (upstream configure)
+- Package new libflux-resourcecount library
+
 * Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.89.0-1
 - Update to v0.89.0
 - Replace %%{_sysconfdir}/flux/system/cron.d/kvs-backup.cron with

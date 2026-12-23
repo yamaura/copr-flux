@@ -1,5 +1,5 @@
 Name:    flux-security
-Version: 0.15.0
+Version: 0.17.0
 Release: 1%{?dist}
 
 Summary: Flux Resource Manager Framework
@@ -84,6 +84,9 @@ install -d -m 0755 %{buildroot}%{_sysconfdir}/flux/imp/conf.d
 %config %{_sysconfdir}/flux/security/conf.d/sign.toml
 
 %changelog
+* Wed Dec 23 2026 Yuki Yamaura <ymruki@gmail.com> 0.17.0-1
+- Update to flux-security v0.17.0
+
 * Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> 0.15.0-1
 - Update to flux-security v0.15.0
 - Add kernel-headers BuildRequires (configure now requires linux/bpf.h)

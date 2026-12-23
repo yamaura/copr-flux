@@ -1,5 +1,5 @@
 Name:           flux-sched
-Version:        0.55.0
+Version:        0.58.0
 Release:        1%{?dist}
 Summary:        Fluxion graph-based scheduler for Flux
 License:        LGPL-3.0-or-later
@@ -97,6 +97,9 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/flux/python%{python3_version}/fluxion
 
 %changelog
+* Wed Dec 23 2026 Yuki Yamaura <ymruki@gmail.com> - 0.58.0-1
+- Update to flux-sched v0.58.0
+
 * Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.55.0-1
 - Update to flux-sched v0.55.0
 - Bump flux-core requirement to 0.78.0 and jansson to 2.11 (upstream cmake)

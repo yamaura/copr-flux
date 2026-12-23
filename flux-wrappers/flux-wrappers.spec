@@ -1,6 +1,6 @@
-%global commit     bf96af511235b96553373986d75c7f291e808bda
+%global commit     4c61c4ad1f85ea7c0a9825d207652dc4ef71401b
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global snapdate 20260910
+%global snapdate 20261223
 
 Name:           flux-wrappers
 Version:        0.1
@@ -53,6 +53,9 @@ ln %{buildroot}%{_bindir}/slurm2flux %{buildroot}%{_bindir}/salloc
 %{_bindir}/salloc
 
 %changelog
+* Wed Dec 23 2026 Yuki Yamaura <ymruki@gmail.com> - 0.1-1.20261223git4c61c4a
+- Update to git snapshot 4c61c4a (sinfo -s / --summarize)
+
 * Thu Sep 10 2026 Yuki Yamaura <ymruki@gmail.com> - 0.1-1.20260910gitbf96af5
 - Update to git snapshot bf96af5 (sbatch --parsable, %%t in --output/--error,
   sinfo -v help text)
